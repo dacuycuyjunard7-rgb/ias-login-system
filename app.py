@@ -3,6 +3,8 @@ import os
 import json
 import re
 
+
+
 import requests
 from dotenv import load_dotenv
 from cryptography.fernet import Fernet, InvalidToken
@@ -21,10 +23,14 @@ from flask_wtf.csrf import CSRFProtect
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
+from werkzeug.middleware.proxy_fix import ProxyFix
+
 # Load environment variables
 load_dotenv()
 
 app = Flask(__name__)
+
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 # Rate limiting: use Redis in deployment by setting RATELIMIT_STORAGE_URI.
 # The in-memory default is intended for local development/testing only.

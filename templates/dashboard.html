@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SecureSpace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body class="dashboard-body">
+
+    <header class="dashboard-header">
+        <a href="{{ url_for('dashboard') }}" class="brand">
+            <div class="brand-icon">S</div>
+            <span>Secure<span class="accent">Space</span></span>
+        </a>
+
+        <button type="button" id="logoutButton" class="logout-button">
+            Log out ↗
+        </button>
+    </header>
+
+    <main class="dashboard-main">
+
+        <section class="welcome-section">
+            <span class="eyebrow">PERSONAL DASHBOARD</span>
+            <h1>Welcome back, <span class="accent">{{ profile.full_name }}!</span></h1>
+            <p>Username: {{ profile.username }}</p>
+            <p>Email: {{ user.email }}</p>
+            <p>Manage your account and keep your information secure.</p>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <article class="dashboard-card profile-card">
+                <div class="card-icon">👤</div>
+                <h2>My Profile</h2>
+                <p>View and manage your personal account information.</p>
+                <span class="card-label">ACCOUNT</span>
+            </article>
+
+            <article class="dashboard-card security-card">
+                <div class="card-icon">🛡️</div>
+                <h2>Security</h2>
+                <p>Keep your account protected and review security settings.</p>
+                <span class="card-label">PROTECTION</span>
+            </article>
+
+            <article class="dashboard-card activity-card">
+                <div class="card-icon">📋</div>
+                <h2>Login Activity</h2>
+                <p>Review your recent account activities and login history.</p>
+                <span class="card-label">MONITORING</span>
+            </article>
+
+        </section>
+
+        <section class="information-panel">
+            <div>
+                <h2>Account Security</h2>
+                <p>Your account security features will appear here.</p>
+            </div>
+            <span class="status-badge">● PROTECTED PREVIEW</span>
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        © 2026 SecureSpace. All rights reserved.
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

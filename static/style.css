@@ -685,3 +685,16 @@ input:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+.flash-message {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid var(--danger);
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+/* The display rule on .auth-form would otherwise override "hidden". */
+.auth-form[hidden] {
+    display: none;
+}

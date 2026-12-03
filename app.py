@@ -264,7 +264,7 @@ def supabase_error_message(result):
 # Return a frontend-friendly response when a request is rate limited.
 @app.errorhandler(429)
 def handle_rate_limit(error):
-    return {"error": "Too many login attempts. Please wait a minute and try again."}, 429
+    return {"error": "Too many attempts. Please wait a while and try again."}, 429
 
 
 # ----------------------------------------
@@ -287,6 +287,7 @@ def home():
 # ----------------------------------------
 
 @app.route("/register", methods=["GET", "POST"])
+@limiter.limit("5 per hour", methods=["POST"])
 def register():
 
     if request.method == "GET":
@@ -502,10 +503,7 @@ def login():
 
         if response.status_code != 200:
             return {
-                "error": (
-                    "Login failed. Check your email and password "
-                    "and make sure your email is verified."
-                )
+                "error": "Invalid username/email or password."
             }, 401
 
         # Start a fresh Flask session after successful authentication.
@@ -644,6 +642,8 @@ def dashboard():
     profile = get_profile(user["id"])
 
     if not profile:
+        # Clear the session, or /login would send the user straight back here.
+        session.clear()
         flash("Your profile could not be loaded.")
         return redirect(url_for("login"))
 
@@ -692,5 +692,5 @@ if __name__ == "__main__":
     app.run(
         host="127.0.0.1",
         port=5000,
-        debug=os.getenv("FLASK_ENV", "development") == "development"
+        debug=os.getenv("FLASK_ENV") == "development"
     )

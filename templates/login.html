@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Secure Login System</title>
+    <title>Login | SecureSpace</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
@@ -16,13 +16,17 @@
 
             <div class="brand">
                 <div class="brand-icon">S</div>
-                <span>Only<span class="accent">Fans<span></span>
+                <span>Secure<span class="accent">Space</span></span>
             </div>
 
             <div class="auth-heading">
                 <h1>Welcome back</h1>
                 <p>Sign in to continue to your account.</p>
             </div>
+
+            {% for message in get_flashed_messages() %}
+                <p class="flash-message" role="alert">{{ message }}</p>
+            {% endfor %}
 
             <form id="loginForm" class="auth-form">
 
